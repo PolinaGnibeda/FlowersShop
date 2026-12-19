@@ -1,0 +1,45 @@
+﻿@model IEnumerable<WebApplication2.Models.User>
+@{
+    ViewData["Title"] = "Клиенты";
+    var allOrder = ViewBag.Orders as List<WebApplication2.Models.Order> ?? new List<WebApplication2.Models.Order>();
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Клиентская база</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">Назад</a>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">ФИО</th>
+                        <th>Email</th>
+                        <th>Телефон</th>
+                        <th>Адрес</th>
+                        <th>Заказов</th>
+                        <th>Сумма покупок</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var client in Model)
+                    {
+                        var clientOrders = allOrder.Where(o => o.ClientId == client.Id).ToList();
+                        var totalSpent = clientOrders.Sum(o => o.TotalPrice);
+
+                        <tr>
+                            <td class="ps-4 fw-bold text-dark">@client.FullName</td>
+                            <td>@client.Email</td>
+                            <td>@(string.IsNullOrEmpty(client.Phone) ? "—" : client.Phone)</td>
+                            <td class="small text-muted">@(string.IsNullOrEmpty(client.Address) ? "—" : client.Address)</td>
+                            <td><span class="badge bg-secondary">@clientOrders.Count</span></td>
+                            <td class="fw-bold">@totalSpent.ToString("0.00") ₽</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

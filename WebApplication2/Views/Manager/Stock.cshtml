@@ -1,0 +1,110 @@
+﻿@model IEnumerable<WebApplication2.Models.Stock>
+@{
+    ViewData["Title"] = "Складской учёт";
+    var movements = ViewBag.Movements as List<WebApplication2.Models.StockMovement>;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Складской учёт</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">Назад</a>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Товар</th>
+                            <th>Текущий остаток</th>
+                            <th>Мин. остаток</th>
+                            <th>Статус</th>
+                            <th class="pe-4 text-end">Корректировка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-dark">@item.Product?.Name</td>
+                                <td>@item.Quantity шт.</td>
+                                <td>@item.MinQuantity шт.</td>
+                                <td>
+                                    @if (item.Quantity == 0)
+                                    {
+                                        <span class="badge bg-danger">Нет в наличии</span>
+                                    }
+                                    else if (item.Quantity <= item.MinQuantity)
+                                    {
+                                        <span class="badge bg-warning text-dark">Пора закупать</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">В достатке</span>
+                                    }
+                                </td>
+                                <td class="pe-4 text-end">
+                                    <form asp-action="UpdateStock" method="post" class="d-flex justify-content-end gap-2">
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <input type="number" name="newQuantity" value="@item.Quantity" min="0" class="form-control form-control-sm" style="width: 80px;" title="Новое количество" />
+                                        <input type="number" name="minQuantity" value="@item.MinQuantity" min="0" class="form-control form-control-sm" style="width: 80px;" title="Мин. остаток" />
+                                        <input type="text" name="comment" placeholder="Причина" class="form-control form-control-sm" style="width: 140px;" />
+                                        <button type="submit" class="btn btn-sm btn-primary rounded-pill">OK</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="fw-bold mb-3">Последние движения товара</h4>
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-sm mb-0 align-middle">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Дата</th>
+                        <th>Товар</th>
+                        <th>Тип</th>
+                        <th>Изменение</th>
+                        <th>Кто</th>
+                        <th class="pe-4">Комментарий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (movements != null && movements.Any())
+                    {
+                        @foreach (var m in movements)
+                        {
+                            <tr>
+                                <td class="ps-4 small text-muted">@m.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>@m.Product?.Name</td>
+                                <td>
+                                    @if (m.QuantityChange > 0)
+                                    {
+                                        <span class="badge bg-success">Приход</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Списание</span>
+                                    }
+                                </td>
+                                <td class="fw-bold">@(m.QuantityChange > 0 ? "+" : "")@m.QuantityChange</td>
+                                <td>@m.User?.FullName</td>
+                                <td class="pe-4 small text-muted">@m.Comment</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-3">Движений пока не было</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

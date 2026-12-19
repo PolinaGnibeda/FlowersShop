@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-danger shadow-sm rounded-4">
+        <h2 class="mb-0 fw-bold">Панель администратора</h2>
+        <p class="mb-0 mt-2">Здесь вы управляете пользователями и категориями</p>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center p-5">
+                    <div style="font-size: 4rem; margin-bottom: 15px;"></div>
+                    <h4 class="fw-bold">Пользователи</h4>
+                    <p class="text-muted">Просмотр списка зарегистрированных клиентов, менеджеров и администраторов. Блокировка аккаунтов.</p>
+                    <a asp-controller="Admin" asp-action="Users" class="btn btn-outline-dark rounded-pill px-4 mt-3">Управлять пользователями</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center p-5">
+                    <div style="font-size: 4rem; margin-bottom: 15px;"></div>
+                    <h4 class="fw-bold">Категории</h4>
+                    <p class="text-muted">Добавление, удаление и редактирование категорий товаров.</p>
+                    <a asp-controller="Admin" asp-action="Categories" class="btn btn-outline-dark rounded-pill px-4 mt-3">Управление категориями</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

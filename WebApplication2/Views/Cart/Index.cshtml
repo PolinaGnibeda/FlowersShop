@@ -1,0 +1,102 @@
+﻿@model IEnumerable<WebApplication2.Models.Product>
+@{
+	ViewData["Title"] = "Корзина";
+	var cart = ViewBag.Cart as List<WebApplication2.Models.CartItem>;
+}
+
+<div class="container mt-4">
+	<h2 class="mb-4 fw-bold" style="font-family: 'Playfair Display', serif; color: #d63384;">Ваша корзина</h2>
+
+	@if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center py-5 shadow-sm rounded-4">
+            <h4>Ваша корзина пока пуста</h4>
+            <a href="/Catalog" class="btn btn-dark mt-3 rounded-pill px-4">Перейти в каталог</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Товар</th>
+                                    <th>Цена</th>
+                                    <th>Кол-во</th>
+                                    <th>Сумма</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var product in Model)
+                                {
+                                    var item = cart.FirstOrDefault(c => c.ProductId == product.Id);
+                                    if (item != null)
+                                    {
+                                        var total = product.Price * item.Quantity;
+                                        <tr>
+                                            <td class="ps-4">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="@product.PhotoUrl" style="width: 60px; height: 60px; object-fit: cover;" class="rounded me-3" />
+                                                    <span class="fw-bold text-dark">@product.Name</span>
+                                                </div>
+                                            </td>
+                                            <td class="text-dark">@product.Price.ToString("0.00") ₽</td>
+                                            <td>
+                                                <span class="badge bg-secondary fs-6">@item.Quantity</span>
+                                            </td>
+                                            <td class="fw-bold text-dark">@total.ToString("0.00") ₽</td>
+                                            <td class="pe-4 text-end">
+                                                <form asp-action="Remove" method="post">
+                                                    <input type="hidden" name="productId" value="@product.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Удалить</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-4 bg-light">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4">Итого</h4>
+                        
+                        @{
+                            decimal totalPrice = 0;
+                            int totalItems = 0;
+                            foreach (var product in Model)
+                            {
+                                var item = cart?.FirstOrDefault(c => c.ProductId == product.Id);
+                                if (item != null)
+                                {
+                                    totalPrice += product.Price * item.Quantity;
+                                    totalItems += item.Quantity;
+                                }
+                            }
+                        }
+                        
+                        <div class="d-flex justify-content-between mb-3 fs-5">
+                            <span>Товары (@totalItems шт.):</span>
+                            <span class="fw-bold text-dark">@totalPrice.ToString("0.00") ₽</span>
+                        </div>
+                        
+                        <hr />
+                        
+                        <a href="/Cart/Checkout" class="btn btn-dark w-100 rounded-pill py-3 mb-2 fw-bold">Оформить заказ</a>
+                        <form asp-action="Clear" method="post" class="mt-2">
+                            <button type="submit" class="btn btn-outline-danger w-100 rounded-pill py-2">Очистить корзину</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }  
+</div>

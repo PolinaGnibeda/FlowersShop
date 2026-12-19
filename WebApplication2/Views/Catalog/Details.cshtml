@@ -1,0 +1,89 @@
+﻿@model WebApplication2.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+    int stockQty = Model.Stock?.Quantity ?? 0;
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Catalog" asp-action="Index">Каталог</a>
+            </li>
+            @if (Model.Category != null)
+            {
+                <li class="breadcrumb-item">
+                    <a asp-controller="Catalog" asp-action="Index" asp-route-categoryId="@Model.Category.Id">
+                        @Model.Category.Name
+                    </a>
+                </li>
+            }
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-5">
+            @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+            {
+                <img src="@Model.PhotoUrl" class="img-fluid rounded shadow" alt="@Model.Name" />
+            }
+            else
+            {
+                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height:350px;">
+                    <span class="text-muted">Нет изображения</span>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-7">
+            <h1 class="mb-2">@Model.Name</h1>
+
+            <h3 class="text-primary mb-3">@Model.Price.ToString("N0") ₽</h3>
+
+            <p class="text-muted">
+                Категория: @(Model.Category?.Name ?? "-")
+            </p>
+
+            <p>
+                @if (stockQty > 0)
+                {
+                    <span class="badge bg-success">В наличии: @stockQty шт.</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Нет в наличии</span>
+                }
+            </p>
+
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <h5>Описание</h5>
+                <p>@Model.Description</p>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Composition))
+            {
+                <h5>Состав</h5>
+                <p class="text-secondary">@Model.Composition</p>
+            }
+
+            <p class="small text-muted">
+                Дата поступления: @Model.CreatedAt.ToString("dd.MM.yyyy")
+            </p>
+
+            <form asp-controller="Cart" asp-action="Add" method="post"
+                  class="d-flex align-items-center gap-3 mt-4">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <label for="quantity">Количество:</label>
+                <input type="number" id="quantity" name="quantity" value="1"
+                       min="1" max="@(stockQty > 0 ? stockQty : 1)"
+                       class="form-control" style="width:100px;" />
+                <button type="submit" class="btn btn-primary btn-lg"
+                        disabled="@(stockQty == 0 || !Model.IsActive)">
+                    В корзину
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

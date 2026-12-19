@@ -1,0 +1,47 @@
+﻿@model WebApplication2.Models.User
+@{
+    ViewData["Title"] = "Мой профиль";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div style="font-size: 4rem">👤</div>
+                        <h3 class="fw-bold mt-2">@Model.FullName</h3>
+                        <span class="badge bg-secondary">@Model.Role?.Name</span>
+                    </div>
+                    <hr />
+
+                    <div class="mb-3">
+                        <label class="text-muted small">Email</label>
+                        <p class="fw-bold">@Model.Email</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Телефон</label>
+                        <p class="fw-bold">@(string.IsNullOrEmpty(Model.Phone) ? "Не указан" : Model.Phone)</p>
+                    </div>
+                    @if (Context.Session.GetInt32("UserRoleId") == 3)
+                    {
+                        <div class="mb-3">
+                            <label class="text-muted small">Адрес доставки по умолчанию</label>
+                            <p class="fw-bold">@(string.IsNullOrEmpty(Model.Address) ? "Не указан" : Model.Address)</p>
+                        </div>
+                    }
+                    
+                    <div class="d-grid gap-2">
+
+                        @if (Context.Session.GetInt32("UserRoleId") == 3)
+                        {
+                            <a asp-controller="Account" asp-action="Orders" class="btn btn-dark rounded-pill">Мои заказы</a>
+                        }
+                        
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-danger rounded-pill">Выйти из аккаунта</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

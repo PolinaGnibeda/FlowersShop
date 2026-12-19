@@ -1,0 +1,44 @@
+﻿@{
+	ViewData["Title"] = "Регистрация";
+}
+
+<div class="contener mb-5">
+	<div class="row justify-content-center">
+		<div class="col-md-5">
+			<div class="card shadow border-0 rounded-4">
+				<div class="card-body p-5">
+					<h2 class="text-center mb-4" style="font-family: 'Playfair Display', serif; color: #d63384;">Регистрация</h2>
+
+					@if (ViewBag.Error != null)
+					{
+						<div class="alert alert-danger">@ViewBag.Error</div>
+					}
+
+					<form asp-controller="Account" asp-action="Register" method="post">
+						<div class="mb-3">
+							<label class="form-label">ФИО</label>
+							<input type="text" name="fullName" class="form-control" required/>
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Email</label>
+							<input type="email" name="email" class="form-control" required />
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Телефон</label>
+							<input type="text" name="phone" class="form-control" required />
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Пароль</label>
+							<input type="password" name="password" class="form-control" required />
+						</div>
+						<button type="submit" class="btn btn-dark w-100 rounded-pill py-2">Зарегистрироваться</button>
+						<div class="text-center mt-4">
+							<span class="text-muted">Уже есть аккаунт?</span>
+							<a asp-controller="Account" asp-action="Login" class="text-decoration-none fw-bold" style="color: #d63384;">Войти</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Панель менеджера";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-primary shadow-sm rounded-4">
+        <h2 class="mb-0 fw-bold">Панель менеджера</h2>
+        <p class="mb-0 mt-2">Управление заказами, каталогом, складом и клиентской базой.</p>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center p-5">
+                    <div style="font-size: 4rem; margin-bottom: 15px;"></div>
+                    <h4 class="fw-bold">Заказы</h4>
+                    <p class="text-muted">Просмотр новых заказов и изменение их статусов (сборка, курьер, доставлен).</p>
+                    <a asp-controller="Manager" asp-action="Orders" class="btn btn-outline-primary rounded-pill px-4 mt-3">Перейти к заказам</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center p-5">
+                    <div style="font-size: 4rem; margin-bottom: 15px;"></div>
+                    <h4 class="fw-bold">Товары</h4>
+                    <p class="text-muted">Добавление новых букетов в каталог, редактирование цен и описаний.</p>
+                    <a asp-controller="Manager" asp-action="Products" class="btn btn-outline-primary rounded-pill px-4 mt-3">Управлять товарами</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center p-5">
+                    <div style="font-size: 4rem; margin-bottom: 15px;"></div>
+                    <h4 class="fw-bold">Складской учёт</h4>
+                    <p class="text-muted">Контроль остатков цветов и букетов, списание и уведомления о нехватке.</p>
+                    <a asp-controller="Manager" asp-action="Stock" class="btn btn-outline-primary rounded-pill px-4 mt-3">Управлять складом</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body text-center p-5">
+                    <div style="font-size: 4rem; margin-bottom: 15px;"></div>
+                    <h4 class="fw-bold">Клиентская база</h4>
+                    <p class="text-muted">Просмотр контактных данных клиентов и истории их покупок.</p>
+                    <a asp-controller="Manager" asp-action="Clients" class="btn btn-outline-primary rounded-pill px-4 mt-3">Список клиентов</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
