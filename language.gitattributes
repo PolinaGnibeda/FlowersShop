@@ -1,0 +1,6 @@
+*.cs linguist-language=C#
+*.cshtml linguist-language=HTML+Razor
+*.sql linguist-language=SQL
+*.js linguist-language=JavaScript
+*.css linguist-language=CSS
+wwwroot/lib/* linguist-vendored=true
